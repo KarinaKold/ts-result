@@ -50,14 +50,12 @@ const posts: Post[] = [
 const normalizeData = (unnormalizedData: Post[]): NormalizedPosts => {
   return unnormalizedData.reduce<NormalizedPosts>(
     (acc, post) => {
-      // Добавляем пост в объект по его id
       acc.byId[post.id] = post;
-      // Добавляем id поста в массив
       acc.allIds.push(post.id);
 
       return acc;
     },
-    { byId: {}, allIds: [] }, // Начальное состояние
+    { byId: {}, allIds: [] },
   );
 };
 
