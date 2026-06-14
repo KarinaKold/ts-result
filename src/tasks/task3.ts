@@ -1,12 +1,26 @@
 const COMMENTS_URL = "https://jsonplaceholder.typicode.com/comments";
 
-// const getData = (url) => {
-//   // Your code here...
-// };
+interface Comment {
+  postId: number;
+  id: number;
+  name: string;
+  email: string;
+  body: string;
+}
 
-// getData(COMMENTS_URL).then((data) => {
-//   // Your code here...
-// });
+const getData = async <T>(url: string): Promise<T> => {
+  const res = await fetch(url);
+  if (!res.ok) {
+    throw new Error("Something went wrong");
+  }
+  return await res.json();
+};
+
+getData<Comment[]>(COMMENTS_URL).then((data) => {
+  data.forEach(({ id, email }) => {
+    console.log(`ID: ${id}, Email: ${email}`);
+  });
+});
 
 /**
  * ID: 1, Email: Eliseo...
